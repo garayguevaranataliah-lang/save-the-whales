@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  margin: 20px;
+  background-color: #f4f6f8;
+}
+
+.ejercicio {
+  margin-bottom: 40px;
+}
+
+.celda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.celda-centrada {
+  text-align: center;
+}
+</style>
+<section class="ejercicio">
+  <h2>1. Tabla con grid</h2>
+  <div class="grid-1">
+    <div class="celda celda-centrada">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-1 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+</style>
+<section class="ejercicio">
+  <h2>2. Tabla con cabecera</h2>
+  <div class="grid-2">
+    <div class="celda celda-centrada cabecera-2">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+    <div class="celda celda-centrada">celda 7</div>
+  </div>
+</section>
+
+<style>
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .cabecera-2 {
+    grid-column: 1 / -1;
+    background-color: #1d4ed8;
+  }
+</style>
+<section class="ejercicio">
+  <h2>3. Celdas combinadas</h2>
+  <div class="grid-3">
+    <div class="celda celda-centrada g3-header">celda 1</div>
+    <div class="celda celda-centrada g3-sidebar">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 100px repeat(2, 150px);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g3-header {
+    grid-column: 1 / -1;
+    background-color: #1d4ed8;
+  }
+
+  .g3-sidebar {
+    grid-row: 2 / span 2;
+    background-color: #2563eb;
+  }
+</style>
+<section class="ejercicio">
+  <h2>4. Usando las áreas</h2>
+  <div class="grid-4">
+    <div class="celda celda-centrada g4-c1">celda 1</div>
+    <div class="celda celda-centrada g4-c2">celda 2</div>
+    <div class="celda celda-centrada g4-c3">celda 3</div>
+    <div class="celda celda-centrada g4-c4">celda 4</div>
+    <div class="celda celda-centrada g4-c5">celda 5</div>
+    <div class="celda celda-centrada g4-c6">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 100px repeat(2, 200px);
+    grid-template-areas:
+      "header header header"
+      "sidebar main1  main2"
+      "sidebar main3  main4";
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g4-c1 { grid-area: header; background-color: #1d4ed8; }
+  .g4-c2 { grid-area: sidebar; background-color: #2563eb; }
+  .g4-c3 { grid-area: main1; }
+  .g4-c4 { grid-area: main2; }
+  .g4-c5 { grid-area: main3; }
+  .g4-c6 { grid-area: main4; }
+</style>
+<section class="ejercicio">
+  <h2>5. Otro sidebar</h2>
+  <div class="grid-5">
+    <div class="celda celda-centrada g5-header">celda 1</div>
+    <div class="celda celda-centrada g5-sidebar">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-5 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g5-header {
+    grid-column: 1 / -1;
+    background-color: #1d4ed8;
+  }
+
+  .g5-sidebar {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+    background-color: #2563eb;
+  }
+</style>
+<section class="ejercicio">
+  <h2>6. Celdas interiores combinadas</h2>
+  <div class="grid-6">
+    <div class="celda celda-centrada">celda 1</div>
+    <div class="celda celda-centrada g6-span-col">celda 2</div>
+    <div class="celda celda-centrada g6-span-row">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+  </div>
+</section>
+
+<style>
+  .grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g6-span-col {
+    grid-column: span 2;
+    background-color: #2563eb;
+  }
+
+  .g6-span-row {
+    grid-row: span 2;
+    background-color: #1d4ed8;
+  }
+</style>
+<section class="ejercicio">
+  <h2>7. Celdas del grid vacías</h2>
+  <div class="grid-7">
+    <div class="celda celda-centrada g7-inicio">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+  </div>
+</section>
+
+<style>
+  .grid-7 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g7-inicio {
+    grid-column: 2;
+  }
+</style>
+<section class="ejercicio">
+  <h2>8. Controlando el orden</h2>
+  <div class="grid-8">
+    <div class="celda celda-centrada g8-al-final">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-8 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .g8-al-final {
+    order: 1;
+    background-color: #1d4ed8;
+  }
+</style>
+<section class="ejercicio">
+  <h2>9. Reparto por columnas</h2>
+  <div class="grid-9">
+    <div class="celda celda-centrada">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada">celda 4</div>
+    <div class="celda celda-centrada">celda 5</div>
+    <div class="celda celda-centrada">celda 6</div>
+  </div>
+</section>
+
+<style>
+  .grid-9 {
+    display: grid;
+    grid-template-rows: repeat(2, auto);
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    gap: 1px;
+    background-color: #1e293b;
+  }
+</style>
+<section class="ejercicio">
+  <h2>10. Grids anidados</h2>
+  <div class="grid-10">
+    <div class="celda celda-centrada">celda 1</div>
+    <div class="celda celda-centrada">celda 2</div>
+    <div class="celda celda-centrada">celda 3</div>
+    <div class="celda celda-centrada grid-10-anidado">
+      <div class="celda celda-centrada g10-sub-header">celda 4 (cabecera)</div>
+      <div class="celda celda-centrada">subcelda A</div>
+      <div class="celda celda-centrada">subcelda B</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid-10 {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 1px;
+    background-color: #1e293b;
+  }
+
+  .grid-10-anidado {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    padding: 0;
+    background-color: #0f172a;
+  }
+
+  .g10-sub-header {
+    grid-column: 1 / -1;
+    background-color: #1d4ed8;
+  }
+</style>
